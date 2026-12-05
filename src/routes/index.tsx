@@ -45,9 +45,9 @@ function Index() {
   return (
     <>
       <Hero />
+      <AboutSection />
       <ProfileSection />
       <PropertiesSection />
-      <AboutSection />
       <DifferencesSection />
       <FirstHomeSection />
       <CoastSection />

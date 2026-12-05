@@ -1,16 +1,16 @@
-import hero from "@/assets/residence-hero.webp.asset.json";
-import firstHome from "@/assets/first-home.webp.asset.json";
-import premium from "@/assets/premium.webp.asset.json";
-import coastHome from "@/assets/coast-home.webp.asset.json";
-import coast from "@/assets/coast.webp.asset.json";
-import portrait from "@/assets/elane-martins.png.asset.json";
+import hero from "@/assets/residence-hero.webp";
+import firstHome from "@/assets/first-home.webp";
+import premium from "@/assets/premium.webp";
+import coastHome from "@/assets/coast-home.webp";
+import coast from "@/assets/coast.webp";
+import portrait from "@/assets/elane-martins.webp";
 export const media = {
-  hero: hero.url,
-  "first-home": firstHome.url,
-  premium: premium.url,
-  "coast-home": coastHome.url,
-  coast: coast.url,
-  portrait: portrait.url,
+  hero,
+  "first-home": firstHome,
+  premium,
+  "coast-home": coastHome,
+  coast,
+  portrait,
 };
 export function pageHead(title: string, description: string) {
   return {

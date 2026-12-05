@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-medium cursor-pointer transition-[color,background-color,box-shadow,transform] duration-300 ease-out focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-300 hover:-translate-y-px hover:shadow-md active:translate-y-0 active:scale-[0.99] hover:[&_svg]:translate-x-0.5",
   {
     variants: {
       variant: {
@@ -16,17 +16,17 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        gold: "bg-accent text-accent-foreground hover:bg-accent/90 font-semibold",
+        gold: "bg-accent text-accent-foreground hover:bg-[#e8b62e] font-semibold shadow-[0_10px_24px_rgba(245,197,66,0.28)]",
         hero: "border border-hero-foreground/60 bg-transparent text-hero-foreground hover:bg-hero-foreground/10",
         property:
-          "border border-border bg-background text-foreground hover:bg-secondary font-semibold",
+          "border border-hero-foreground/40 bg-transparent text-hero-foreground hover:bg-hero-foreground/10 font-semibold",
       },
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
-        cta: "min-h-12 h-auto px-6 py-3 rounded-md",
+        cta: "min-h-12 h-auto px-6 py-3 rounded-sm",
       },
     },
     defaultVariants: {

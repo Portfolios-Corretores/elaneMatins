@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  PageIntro,
   AboutSection,
   DifferencesSection,
   TestimonialsSection,
@@ -18,12 +17,7 @@ export const Route = createFileRoute("/sobre-mim")({
 function AboutPage() {
   return (
     <>
-      <PageIntro
-        eyebrow="Sua corretora, sua parceira"
-        title="Prazer, Elane Martins."
-        description="Acredito que encontrar um imóvel é mais do que escolher um endereço. É dar espaço aos seus planos."
-      />
-      <AboutSection />
+      <AboutSection asPageStart />
       <DifferencesSection />
       <TestimonialsSection />
       <FinalCTA />
