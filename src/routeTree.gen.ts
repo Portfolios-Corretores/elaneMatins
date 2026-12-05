@@ -10,33 +10,74 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as ImoveisRouteImport } from './routes/imoveis'
+import { Route as MinhaAtuacaoRouteImport } from './routes/minha-atuacao'
+import { Route as SobreMimRouteImport } from './routes/sobre-mim'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImoveisRoute = ImoveisRouteImport.update({
+  id: '/imoveis',
+  path: '/imoveis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinhaAtuacaoRoute = MinhaAtuacaoRouteImport.update({
+  id: '/minha-atuacao',
+  path: '/minha-atuacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreMimRoute = SobreMimRouteImport.update({
+  id: '/sobre-mim',
+  path: '/sobre-mim',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/imoveis': typeof ImoveisRoute
+  '/minha-atuacao': typeof MinhaAtuacaoRoute
+  '/sobre-mim': typeof SobreMimRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/imoveis': typeof ImoveisRoute
+  '/minha-atuacao': typeof MinhaAtuacaoRoute
+  '/sobre-mim': typeof SobreMimRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/imoveis': typeof ImoveisRoute
+  '/minha-atuacao': typeof MinhaAtuacaoRoute
+  '/sobre-mim': typeof SobreMimRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/contato' | '/imoveis' | '/minha-atuacao' | '/sobre-mim'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/contato' | '/imoveis' | '/minha-atuacao' | '/sobre-mim'
+  id:
+    '__root__' | '/' | '/contato' | '/imoveis' | '/minha-atuacao' | '/sobre-mim'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContatoRoute: typeof ContatoRoute
+  ImoveisRoute: typeof ImoveisRoute
+  MinhaAtuacaoRoute: typeof MinhaAtuacaoRoute
+  SobreMimRoute: typeof SobreMimRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +89,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imoveis': {
+      id: '/imoveis'
+      path: '/imoveis'
+      fullPath: '/imoveis'
+      preLoaderRoute: typeof ImoveisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/minha-atuacao': {
+      id: '/minha-atuacao'
+      path: '/minha-atuacao'
+      fullPath: '/minha-atuacao'
+      preLoaderRoute: typeof MinhaAtuacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre-mim': {
+      id: '/sobre-mim'
+      path: '/sobre-mim'
+      fullPath: '/sobre-mim'
+      preLoaderRoute: typeof SobreMimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContatoRoute: ContatoRoute,
+  ImoveisRoute: ImoveisRoute,
+  MinhaAtuacaoRoute: MinhaAtuacaoRoute,
+  SobreMimRoute: SobreMimRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

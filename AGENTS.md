@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep shared navigation, footer, and floating contact in the root shell; content pages remain separate leaf routes so navigation and page metadata stay consistent.
+- Keep contact destinations, contextual messages, and demonstrative property records in the browser-safe real-estate module; this centralizes replacement and prevents conflicting contact data.
+- Use reusable real-estate sections and contact buttons across content routes; this preserves presentation and conversion behavior without duplication.
+- Reference uploaded and generated media through CDN asset pointers and optimize property photography to WebP; this keeps the repository lightweight and pages fast.
