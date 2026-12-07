@@ -12,14 +12,12 @@ import {
 } from "@/components/real-estate/sections";
 import { pageHead } from "@/lib/site-media";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...pageHead(
+  head: async () => ({
+    ...(await pageHead(
       "Elane Martins | Corretora de Imóveis",
       "Encontre seu imóvel ideal com Elane Martins. Minha Casa Minha Vida, imóveis de médio e alto padrão e oportunidades no litoral. CRECI 19753.",
-    ),
+    )),
     scripts: [
       {
         type: "application/ld+json",

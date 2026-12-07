@@ -12,7 +12,20 @@ export const media = {
   coast,
   portrait,
 };
-export function pageHead(title: string, description: string) {
+const sharePortrait = "/elane-martins.webp";
+
+async function requestOrigin() {
+  if (typeof window !== "undefined") return window.location.origin;
+  try {
+    const { getRequestUrl } = await import("@tanstack/start-server-core");
+    return getRequestUrl({ xForwardedHost: true }).origin;
+  } catch {
+    return "";
+  }
+}
+
+export async function pageHead(title: string, description: string) {
+  const image = `${await requestOrigin()}${sharePortrait}`;
   return {
     meta: [
       { title },
@@ -20,7 +33,14 @@ export function pageHead(title: string, description: string) {
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: image },
+      { property: "og:image:alt", content: "Elane Martins, corretora de imóveis" },
+      { property: "og:image:type", content: "image/webp" },
+      { property: "og:image:width", content: "682" },
+      { property: "og:image:height", content: "1024" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: "Elane Martins, corretora de imóveis" },
     ],
   };
 }
