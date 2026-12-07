@@ -1,7 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Menu, X, Instagram, Mail, MessageCircle, ArrowUpRight } from "lucide-react";
+import {
+  PiArrowUpRight,
+  PiEnvelopeSimple,
+  PiHouseLine,
+  PiInstagramLogo,
+  PiList,
+  PiWhatsappLogo,
+  PiX,
+} from "react-icons/pi";
 import { Button } from "@/components/ui/button";
 import { ContactButton } from "./contact-button";
 import { professional, whatsappUrl } from "@/lib/real-estate";
@@ -17,14 +25,7 @@ const navigation = [
 export function Brand() {
   return (
     <Link to="/" aria-label="Elane Martins — início" className="brand-link">
-      <svg className="brand-mark shrink-0" viewBox="0 0 44 48" fill="none" aria-hidden="true">
-        <path
-          d="M3 21 22 4l19 17M7 18v25h30V18M16 43V26h12v17M2 47h40"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <path d="m14 20 8-7 8 7" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
+      <PiHouseLine className="brand-mark shrink-0" aria-hidden="true" />
       <div className="min-w-0">
         <div className="brand-name">ELANE MARTINS</div>
         <div className="brand-subtitle">CORRETORA DE IMÓVEIS | CRECI 19753</div>
@@ -78,7 +79,7 @@ export function SiteHeader() {
             aria-expanded={open}
             onClick={() => setOpen(!open)}
           >
-            {open ? <X /> : <Menu />}
+            {open ? <PiX /> : <PiList />}
           </Button>
         </div>
         <AnimatePresence>
@@ -132,11 +133,11 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle />
+                <PiWhatsappLogo />
                 {professional.phoneDisplay}
               </a>
               <a className="footer-link" href={`mailto:${professional.email}`}>
-                <Mail />
+                <PiEnvelopeSimple />
                 {professional.email}
               </a>
               <a
@@ -145,7 +146,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Instagram />
+                <PiInstagramLogo />
                 @corretoraelanemartins
               </a>
             </div>
@@ -156,7 +157,7 @@ export function SiteFooter() {
               {navigation.slice(1).map((item) => (
                 <Link key={item.to} to={item.to} className="footer-link">
                   {item.label}
-                  <ArrowUpRight className="shrink-0" />
+                  <PiArrowUpRight className="shrink-0" />
                 </Link>
               ))}
             </nav>
@@ -180,7 +181,7 @@ export function FloatingWhatsApp() {
       aria-label="Conversar com Elane pelo WhatsApp"
       title="Conversar pelo WhatsApp"
     >
-      <MessageCircle strokeWidth={1.7} />
+      <PiWhatsappLogo />
     </a>
   );
 }

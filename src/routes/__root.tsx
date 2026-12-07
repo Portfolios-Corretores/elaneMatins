@@ -86,6 +86,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Elane Martins | Corretora de Imóveis" },
       { name: "description", content: "Encontre seu imóvel ideal com Elane Martins. CRECI 19753." },
       { name: "author", content: "Elane Martins" },
+      { name: "theme-color", content: "#E8B62E" },
+      { name: "apple-mobile-web-app-title", content: "Elane Martins" },
       { property: "og:title", content: "Elane Martins | Corretora de Imóveis" },
       {
         property: "og:description",
@@ -99,7 +101,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { rel: "shortcut icon", href: "/favicon.ico" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

@@ -2,24 +2,25 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  BedDouble,
-  Bath,
-  CarFront,
-  Expand,
-  MapPin,
-  HeartHandshake,
-  Building2,
-  Home,
-  Waves,
-  ShieldCheck,
-  Check,
-  Handshake,
-  Compass,
-  Quote,
-} from "lucide-react";
+  PiArrowRight,
+  PiArrowUpRight,
+  PiArrowsOut,
+  PiBathtub,
+  PiBed,
+  PiBuildings,
+  PiCar,
+  PiCheck,
+  PiCompass,
+  PiHandshake,
+  PiHouse,
+  PiInstagramLogo,
+  PiMapPin,
+  PiQuotes,
+  PiSealCheck,
+  PiShieldCheck,
+  PiWaves,
+  PiWhatsappLogo,
+} from "react-icons/pi";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
@@ -31,13 +32,15 @@ import {
 } from "@/components/ui/carousel";
 import { ContactButton } from "./contact-button";
 import { Reveal, Stagger, StaggerItem, WordReveal } from "./reveal";
+import clientAndre from "@/assets/client-andre.svg";
+import clientCamila from "@/assets/client-camila.svg";
 import { media } from "@/lib/site-media";
-import { profiles, exampleProperties, exampleInquiry } from "@/lib/real-estate";
+import { profiles, exampleProperties, exampleInquiry, professional, whatsappUrl } from "@/lib/real-estate";
 
 const profileIcons = {
-  home: Home,
-  building: Building2,
-  waves: Waves,
+  home: PiHouse,
+  building: PiBuildings,
+  waves: PiWaves,
 } as const;
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -50,11 +53,8 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
 }
 
 function HeroBackdrop() {
-  const reduce = useReducedMotion();
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 700], [0, 90]);
   return (
-    <motion.div className="hero-media" {...(!reduce ? { style: { y } } : {})}>
+    <div className="hero-media">
       <img
         className="hero-image"
         src={media.hero}
@@ -63,7 +63,7 @@ function HeroBackdrop() {
         height={940}
         fetchPriority="high"
       />
-    </motion.div>
+    </div>
   );
 }
 
@@ -81,7 +81,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             <span className="eyebrow-line" />
-            ELANE MARTINS · CORRETORA DE IMÓVEIS
+            CORRETORA DE IMÓVEIS EM RECIFE-PE
           </motion.div>
           <WordReveal
             className="hero-title"
@@ -116,50 +116,14 @@ export function Hero() {
               <Button asChild variant="hero" size="cta">
                 <a href="#oportunidades">
                   Conhecer oportunidades
-                  <ArrowUpRight />
+                  <PiArrowUpRight />
                 </a>
               </Button>
             </motion.div>
           </div>
-          <motion.div
-            className="hero-bottom"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 1.32 }}
-          >
-            <span className="flex items-center gap-2">
-              <BadgeCheck className="size-4 text-accent" />
-              CRECI 19753
-            </span>
-            <span className="h-4 border-l border-hero-foreground/30" />
-            <span className="flex items-center gap-2">
-              <HeartHandshake className="size-4 text-accent" />
-              Atendimento personalizado
-            </span>
-          </motion.div>
+
         </div>
-        <a href="#oportunidades" className="scroll-hint" aria-label="Rolar para as oportunidades">
-          Explorar
-          <span className="scroll-hint-line" />
-        </a>
-        <span className="hero-photo-note">Imagem ilustrativa</span>
       </section>
-      <div className="trust-band">
-        <Stagger className="site-container grid grid-cols-2 md:grid-cols-3" stagger={0.12}>
-          <StaggerItem className="trust-item">
-            <ShieldCheck />
-            Segurança em cada escolha
-          </StaggerItem>
-          <StaggerItem className="trust-item md:border-x md:border-border">
-            <Handshake />
-            Atendimento próximo e humano
-          </StaggerItem>
-          <StaggerItem className="trust-item">
-            <Home />
-            Imóveis para cada momento da vida
-          </StaggerItem>
-        </Stagger>
-      </div>
     </>
   );
 }
@@ -249,7 +213,7 @@ export function PropertiesSection({ standalone = false }: { standalone?: boolean
               <Button asChild variant="link" className="justify-start px-0 lg:mb-1">
                 <Link to="/imoveis">
                   Ver todos os perfis
-                  <ArrowUpRight />
+                  <PiArrowUpRight />
                 </Link>
               </Button>
             </Reveal>
@@ -315,24 +279,24 @@ export function PropertiesSection({ standalone = false }: { standalone?: boolean
                       <div className="profile-label">{property.category}</div>
                       <h3>{property.name}</h3>
                       <div className="property-location">
-                        <MapPin className="size-3.5" />
+                        <PiMapPin className="size-3.5" />
                         Localização a definir · exemplo
                       </div>
                       <div className="property-specs">
                         <span>
-                          <BedDouble />
+                          <PiBed />
                           {property.bedrooms} quartos
                         </span>
                         <span>
-                          <Bath />
+                          <PiBathtub />
                           {property.bathrooms} banheiros
                         </span>
                         <span>
-                          <CarFront />
+                          <PiCar />
                           {property.parking} {property.parking === 1 ? "vaga" : "vagas"}
                         </span>
                         <span>
-                          <Expand />
+                          <PiArrowsOut />
                           {property.area} m²
                         </span>
                       </div>
@@ -349,7 +313,7 @@ export function PropertiesSection({ standalone = false }: { standalone?: boolean
                           rel="noopener noreferrer"
                         >
                           Consultar disponibilidade
-                          <ArrowUpRight />
+                          <PiArrowUpRight />
                         </a>
                       </Button>
                     </div>
@@ -395,7 +359,7 @@ export function AboutSection({ asPageStart = false }: { asPageStart?: boolean })
             fetchPriority={asPageStart ? "high" : undefined}
           />
           <div className="about-seal">
-            <BadgeCheck />
+            <PiSealCheck />
             <div>
               <p className="text-xs font-bold">Elane Martins</p>
               <p className="mt-1 text-[10px] text-muted-foreground">
@@ -424,8 +388,8 @@ export function AboutSection({ asPageStart = false }: { asPageStart?: boolean })
           </p>
           <div className="about-metrics">
             <div>
-              <strong>19753</strong>
-              <span>CRECI</span>
+              <strong>5 anos</strong>
+              <span>de experiência</span>
             </div>
             <div>
               <strong>Cuidado</strong>
@@ -434,17 +398,28 @@ export function AboutSection({ asPageStart = false }: { asPageStart?: boolean })
           </div>
           <div className="my-6 flex flex-col gap-3">
             <span className="check-item">
-              <Check />
+              <PiCheck />
               Atendimento personalizado
             </span>
             <span className="check-item">
-              <Check />
+              <PiCheck />
               Acompanhamento durante o processo de compra
             </span>
           </div>
-          <ContactButton origin="about" arrow>
-            Vamos conversar?
-          </ContactButton>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild variant="gold" size="cta">
+              <a href={whatsappUrl("about")} target="_blank" rel="noopener noreferrer">
+                <PiWhatsappLogo aria-hidden="true" />
+                WhatsApp
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="cta">
+              <a href={professional.instagram} target="_blank" rel="noopener noreferrer">
+                <PiInstagramLogo aria-hidden="true" />
+                Instagram
+              </a>
+            </Button>
+          </div>
         </Reveal>
       </div>
     </section>
@@ -452,22 +427,22 @@ export function AboutSection({ asPageStart = false }: { asPageStart?: boolean })
 }
 const differences = [
   {
-    icon: HeartHandshake,
+    icon: PiHandshake,
     title: "Atendimento personalizado",
     text: "Entendo suas necessidades antes de apresentar as melhores oportunidades.",
   },
   {
-    icon: Building2,
+    icon: PiBuildings,
     title: "Opções para diferentes perfis",
     text: "Do primeiro imóvel ao alto padrão, existem oportunidades para diferentes objetivos.",
   },
   {
-    icon: Compass,
+    icon: PiCompass,
     title: "Acompanhamento próximo",
     text: "Conte comigo durante as etapas da sua jornada imobiliária.",
   },
   {
-    icon: ShieldCheck,
+    icon: PiShieldCheck,
     title: "Foco na realização",
     text: "Meu objetivo é ajudar você a tomar uma decisão segura e encontrar o imóvel certo.",
   },
@@ -516,7 +491,7 @@ export function FirstHomeSection() {
               "Acompanhamento durante o processo.",
             ].map((text) => (
               <StaggerItem className="check-item" key={text}>
-                <Check />
+                <PiCheck />
                 {text}
               </StaggerItem>
             ))}
@@ -569,7 +544,7 @@ export function CoastSection() {
       <div className="site-container coast-content">
         <Reveal>
           <div className="hero-eyebrow">
-            <Waves className="size-4 text-accent" />
+            <PiWaves className="size-4 text-accent" />
             SEU LUGAR PERTO DO MAR
           </div>
         </Reveal>
@@ -594,6 +569,48 @@ export function CoastSection() {
     </section>
   );
 }
+const stories = [
+  {
+    type: "quote" as const,
+    quote:
+      "Eu não sabia por onde começar. Com o atendimento da Elane, cada etapa ficou mais clara e eu conquistei meu primeiro imóvel com mais tranquilidade.",
+    name: "Marina",
+    context: "Primeiro imóvel",
+    tone: "navy",
+  },
+  {
+    type: "photo" as const,
+    src: clientAndre,
+    alt: "Ilustração de André, cliente de exemplo",
+    quote: "Queria mais conforto sem abrir mão de uma boa localização.",
+    name: "André",
+    context: "Médio padrão",
+  },
+  {
+    type: "quote" as const,
+    quote:
+      "Me mostrou opções que combinavam com o que eu buscava, sem pressa e com bastante cuidado.",
+    name: "Helena",
+    context: "Alto padrão",
+    tone: "light",
+  },
+  {
+    type: "photo" as const,
+    src: clientCamila,
+    alt: "Ilustração de Camila, cliente de exemplo",
+    quote: "Encontrei um lugar perto do mar que faz sentido para a minha família.",
+    name: "Camila",
+    context: "Litoral",
+  },
+  {
+    type: "quote" as const,
+    quote: "Fui ouvida desde a primeira conversa. Isso fez toda a diferença na escolha.",
+    name: "Rafael",
+    context: "Primeiro imóvel",
+    tone: "mist",
+  },
+];
+
 export function TestimonialsSection() {
   return (
     <section className="section">
@@ -605,13 +622,42 @@ export function TestimonialsSection() {
             Cada jornada tem seus planos. Cada atendimento, o seu cuidado.
           </p>
         </Reveal>
+        <Stagger className="stories" stagger={0.08}>
+          {stories.map((story) =>
+            story.type === "quote" ? (
+              <StaggerItem
+                key={story.name}
+                className={`story story-quote is-${story.tone} ${story.tone === "navy" ? "is-feature" : ""}`}
+              >
+                <PiQuotes aria-hidden="true" />
+                <blockquote>
+                  <p>{story.quote}</p>
+                </blockquote>
+                <footer>
+                  <strong>{story.name}</strong>
+                  <span>{story.context}</span>
+                </footer>
+              </StaggerItem>
+            ) : (
+              <StaggerItem key={story.name} className="story story-photo">
+                <img src={story.src} alt={story.alt} width={640} height={800} />
+                <div className="story-caption">
+                  <p>{story.quote}</p>
+                  <strong>{story.name}</strong>
+                  <span>{story.context}</span>
+                </div>
+              </StaggerItem>
+            ),
+          )}
+        </Stagger>
         <Reveal scale={0.98}>
-          <div className="mx-auto flex max-w-2xl items-start justify-center gap-5 border-y border-border py-8">
-            <Quote className="size-8 shrink-0 text-accent" />
+          <div className="mx-auto mt-8 flex max-w-2xl items-start justify-center gap-5 border-y border-border py-8">
+            <PiQuotes className="size-8 shrink-0 text-accent" />
             <div>
               <p className="text-sm font-medium">As próximas histórias podem começar com você.</p>
               <p className="mt-2 text-xs leading-6 text-muted-foreground">
-                Este espaço receberá depoimentos reais de clientes, publicados com autorização.
+                Este espaço receberá depoimentos reais de clientes, publicados com autorização. Os
+                relatos e retratos acima são exemplos ilustrativos.
               </p>
             </div>
           </div>
@@ -623,8 +669,12 @@ export function TestimonialsSection() {
 export function FinalCTA() {
   return (
     <section className="final-cta">
-      <span className="cta-orb one" />
-      <span className="cta-orb two" />
+      <svg className="cta-orb one" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" pathLength="1" />
+      </svg>
+      <svg className="cta-orb two" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" pathLength="1" />
+      </svg>
       <div className="site-container">
         <Reveal>
           <div className="cta-rule" />
@@ -634,7 +684,7 @@ export function FinalCTA() {
           </p>
           <ContactButton origin="find">
             Conversar com Elane pelo WhatsApp
-            <ArrowRight />
+            <PiArrowRight />
           </ContactButton>
         </Reveal>
       </div>

@@ -1,4 +1,4 @@
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { PiArrowUpRight, PiWhatsappLogo } from "react-icons/pi";
 import { Button } from "@/components/ui/button";
 import { whatsappUrl, type ContactOrigin } from "@/lib/real-estate";
 
@@ -18,9 +18,9 @@ export function ContactButton({
   return (
     <Button asChild variant={variant} size="cta" className={className}>
       <a href={whatsappUrl(origin)} target="_blank" rel="noopener noreferrer">
-        {!arrow && <MessageCircle aria-hidden="true" />}
+        {!arrow && <PiWhatsappLogo aria-hidden="true" />}
         {children}
-        {arrow && <ArrowUpRight aria-hidden="true" />}
+        {arrow && <PiArrowUpRight aria-hidden="true" />}
       </a>
     </Button>
   );

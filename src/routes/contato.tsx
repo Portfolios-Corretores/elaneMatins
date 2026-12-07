@@ -1,5 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Instagram, Mail, MessageCircle, ArrowUpRight, BadgeCheck } from "lucide-react";
+import {
+  PiArrowUpRight,
+  PiEnvelopeSimple,
+  PiInstagramLogo,
+  PiSealCheck,
+  PiWhatsappLogo,
+} from "react-icons/pi";
 import { Button } from "@/components/ui/button";
 import { PageIntro, ProfileSection } from "@/components/real-estate/sections";
 import { ContactButton } from "@/components/real-estate/contact-button";
@@ -35,7 +41,7 @@ function ContactPage() {
               <div>
                 <h2 className="text-2xl font-bold">Elane Martins</h2>
                 <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-                  <BadgeCheck className="size-4" />
+                  <PiSealCheck className="size-4" />
                   Corretora de Imóveis · CRECI 19753
                 </p>
               </div>
@@ -49,19 +55,19 @@ function ContactPage() {
           <div className="divide-y divide-border border-y border-border">
             {[
               {
-                icon: MessageCircle,
+                icon: PiWhatsappLogo,
                 label: "WhatsApp",
                 value: professional.phoneDisplay,
                 href: whatsappUrl(),
               },
               {
-                icon: Mail,
+                icon: PiEnvelopeSimple,
                 label: "E-mail",
                 value: professional.email,
                 href: `mailto:${professional.email}`,
               },
               {
-                icon: Instagram,
+                icon: PiInstagramLogo,
                 label: "Instagram",
                 value: "@corretoraelanemartins",
                 href: professional.instagram,
@@ -87,7 +93,7 @@ function ContactPage() {
                     rel="noopener noreferrer"
                     aria-label={`Abrir ${item.label}`}
                   >
-                    <ArrowUpRight />
+                    <PiArrowUpRight />
                   </a>
                 </Button>
               </div>
